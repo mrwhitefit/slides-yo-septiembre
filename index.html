@@ -1,0 +1,1872 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>El Yo de Septiembre · Mastermind AIO · 27 mayo 2026</title>
+<meta name="viewport" content="width=1920" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  /* =====================================================
+     AIO · Mastermind "El Yo de Septiembre" · 31 slides
+     27 mayo 2026 · Sistema visual AIO heredado del directo 6.000€
+     ===================================================== */
+  :root {
+    --negro: #1a1a1a;
+    --negro-deep: #0d0d0d;
+    --rojo: #fa5659;
+    --rojo-dark: #e0484b;
+    --rojo-urgent: #ce032c;
+    --blanco: #ffffff;
+    --gris-100: #f5f5f5;
+    --gris-200: #e5e5e5;
+    --gris-300: #cfcfcf;
+    --gris-400: #a3a3a3;
+    --gris-500: #737373;
+    --gris-600: #525252;
+    --gris-800: #2a2a2a;
+    --verde: #10b981;
+    --ambar: #fbbf24;
+    --font: 'Montserrat', system-ui, sans-serif;
+    --display: 'Montserrat', system-ui, sans-serif;
+  }
+  html, body { background: #000; margin: 0; padding: 0; font-family: var(--font); color: var(--blanco); }
+  * { box-sizing: border-box; }
+
+  deck-stage { background: #000; }
+
+  /* ---------- Base slide ---------- */
+  .slide {
+    width: 100%; height: 100%;
+    background: var(--negro);
+    color: var(--blanco);
+    padding: 88px 112px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .slide--photo { padding: 0; }
+  .slide--center { align-items: center; justify-content: center; text-align: center; }
+
+  /* ---------- Chrome (chip + logo + progress) ---------- */
+  .chrome-chip {
+    position: absolute; top: 44px; left: 112px;
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: var(--font); font-weight: 600;
+    font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    z-index: 50;
+  }
+  .chrome-chip .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--rojo);
+  }
+  .chrome-logo {
+    position: absolute; top: 40px; right: 112px;
+    color: var(--blanco); opacity: 0.6;
+    z-index: 50;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .chrome-logo svg { width: 32px; height: auto; }
+  .chrome-logo span {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700; font-size: 11px; letter-spacing: 0.25em;
+  }
+  /* on photo slides, chrome stays white but with subtle shadow */
+  .slide--photo .chrome-chip,
+  .slide--photo .chrome-logo { text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
+
+  /* ---------- Type ---------- */
+  .h-hero {
+    font-family: var(--display);
+    font-weight: 900; font-size: 168px; line-height: 0.92;
+    letter-spacing: -0.035em; text-wrap: balance;
+    margin: 0;
+  }
+  .h-display {
+    font-family: var(--display);
+    font-weight: 800; font-size: 104px; line-height: 0.98;
+    letter-spacing: -0.025em; text-wrap: balance;
+    margin: 0;
+  }
+  .h-headline {
+    font-family: var(--display);
+    font-weight: 800; font-size: 72px; line-height: 1.02;
+    letter-spacing: -0.018em; text-wrap: balance;
+    margin: 0;
+  }
+  .h-title {
+    font-family: var(--display);
+    font-weight: 800; font-size: 54px; line-height: 1.05;
+    letter-spacing: -0.012em; text-wrap: balance;
+    margin: 0;
+  }
+  .h-section {
+    font-family: var(--display);
+    font-weight: 700; font-size: 36px; line-height: 1.2;
+    margin: 0;
+  }
+  .lead {
+    font-family: var(--font);
+    font-weight: 400; font-size: 32px; line-height: 1.35;
+    color: rgba(255,255,255,0.78); text-wrap: pretty;
+    margin: 0;
+  }
+  .lead--lg { font-size: 40px; line-height: 1.3; }
+  .body {
+    font-family: var(--font);
+    font-weight: 400; font-size: 22px; line-height: 1.55;
+    color: rgba(255,255,255,0.82);
+    margin: 0;
+  }
+  .foot {
+    font-family: var(--font);
+    font-weight: 400; font-size: 18px; line-height: 1.5;
+    color: var(--gris-400); font-style: italic;
+    margin: 0;
+  }
+  .red { color: var(--rojo); }
+  .rojo-bg { background: var(--rojo); }
+  .ambar { color: var(--ambar); }
+  .verde { color: var(--verde); }
+  .gris { color: var(--gris-500); }
+
+  /* ---------- Frase ancla ---------- */
+  .ancla {
+    font-family: var(--font);
+    font-style: italic; font-weight: 500;
+    font-size: 28px; line-height: 1.4;
+    color: var(--blanco);
+    border-left: 3px solid var(--rojo);
+    padding: 4px 0 4px 28px;
+    max-width: 920px;
+    margin: 0;
+  }
+  .ancla--big { font-size: 36px; max-width: 1100px; }
+  .ancla cite {
+    display: block; font-style: normal; font-weight: 600;
+    font-size: 16px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gris-400); margin-top: 14px;
+  }
+
+  /* ---------- Full-bleed photo backgrounds ---------- */
+  .bg-photo { position: absolute; inset: 0; z-index: 0; }
+  .bg-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bg-photo::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.65) 100%);
+  }
+  .bg-photo.dark::after { background: rgba(0,0,0,0.55); }
+  .bg-photo.dark-30::after { background: rgba(0,0,0,0.3); }
+  .bg-photo.dark-60::after { background: rgba(0,0,0,0.6); }
+  .bg-photo.dark-bottom::after { background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.85) 100%); }
+  .content { position: relative; z-index: 2; }
+
+  /* ---------- Cards ---------- */
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 40px 36px;
+  }
+  .card--red {
+    background: rgba(250,86,89,0.08);
+    border: 1px solid rgba(250,86,89,0.35);
+  }
+  .card--gold {
+    background: rgba(251,191,36,0.06);
+    border: 1px solid rgba(251,191,36,0.3);
+  }
+
+  /* ---------- Big number ---------- */
+  .bignum {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 200px; line-height: 0.85;
+    letter-spacing: -0.05em;
+    color: var(--blanco);
+  }
+  .bignum--red { color: var(--rojo); }
+  .bignum--md { font-size: 144px; }
+  .bignum--sm { font-size: 112px; }
+  .bignum-label {
+    font-family: var(--font); font-weight: 500;
+    font-size: 22px; color: var(--gris-300);
+    text-transform: uppercase; letter-spacing: 0.14em;
+    margin-top: 16px;
+  }
+
+  /* ---------- CTA button ---------- */
+  .cta {
+    display: inline-flex; align-items: center; gap: 16px;
+    background: var(--rojo); color: var(--blanco);
+    font-family: var(--display); font-weight: 800;
+    font-size: 28px; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 26px 44px;
+    border-radius: 14px;
+    border: 0;
+    box-shadow: 0 16px 50px rgba(250,86,89,0.35);
+  }
+  .cta__arrow { font-weight: 400; }
+
+  /* ---------- Stamp / chip ---------- */
+  .stamp {
+    display: inline-flex; padding: 10px 18px;
+    background: var(--rojo); color: var(--blanco);
+    font-family: var(--display); font-weight: 700;
+    font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase;
+    border-radius: 999px;
+  }
+  .stamp--ghost { background: transparent; border: 1.5px solid rgba(255,255,255,0.4); color: var(--blanco); }
+  .stamp--gold { background: var(--ambar); color: var(--negro); }
+  .stamp--live {
+    background: var(--rojo-urgent);
+    animation: pulseLive 1.5s ease-in-out infinite;
+  }
+  @keyframes pulseLive {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(206,3,44,0.6); }
+    50%      { box-shadow: 0 0 0 18px rgba(206,3,44,0); }
+  }
+
+  /* ---------- Bottom progress bar (live mode) ---------- */
+  .deck-progress {
+    position: fixed; bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: rgba(255,255,255,0.06);
+    z-index: 9999;
+  }
+  .deck-progress__bar {
+    height: 100%; background: var(--rojo);
+    transition: width 240ms ease-out;
+  }
+
+  /* ---------- Animation: fade-in on slide active ---------- */
+  .slide [data-anim] {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 600ms ease-out, transform 600ms ease-out;
+  }
+  .slide.is-active [data-anim] {
+    opacity: 1; transform: translateY(0);
+  }
+  .slide.is-active [data-anim="1"] { transition-delay: 60ms; }
+  .slide.is-active [data-anim="2"] { transition-delay: 200ms; }
+  .slide.is-active [data-anim="3"] { transition-delay: 340ms; }
+  .slide.is-active [data-anim="4"] { transition-delay: 480ms; }
+  .slide.is-active [data-anim="5"] { transition-delay: 620ms; }
+  .slide.is-active [data-anim="6"] { transition-delay: 760ms; }
+
+  /* ---------- Notas locución (toggle con 'i') ---------- */
+  .notes-overlay {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,0.92);
+    border: 1px solid rgba(250,86,89,0.4);
+    color: var(--blanco);
+    padding: 18px 26px; border-radius: 14px;
+    max-width: 900px; z-index: 9999;
+    font-family: var(--font); font-style: italic;
+    font-size: 16px; line-height: 1.45;
+    pointer-events: none;
+    opacity: 0; transition: opacity 200ms ease-out;
+  }
+  .notes-overlay.visible { opacity: 1; }
+  .notes-overlay::before {
+    content: 'FRASE ANCLA'; display: block;
+    font-style: normal; font-weight: 700;
+    font-size: 10px; letter-spacing: 0.2em;
+    color: var(--rojo); margin-bottom: 6px;
+  }
+
+  /* ============ Specific slide helpers ============ */
+
+  /* Slide 1 — countdown */
+  .countdown {
+    display: flex; gap: 28px; align-items: flex-end;
+    justify-content: center;
+  }
+  .countdown .seg {
+    text-align: center;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 22px;
+    padding: 38px 32px; min-width: 200px;
+  }
+  .countdown .seg__num {
+    font-family: var(--display); font-weight: 900;
+    font-size: 168px; line-height: 0.9; letter-spacing: -0.04em;
+    color: var(--blanco); font-variant-numeric: tabular-nums;
+  }
+  .countdown .seg__label {
+    font-size: 14px; letter-spacing: 0.28em;
+    color: var(--gris-400); text-transform: uppercase;
+    margin-top: 16px; font-weight: 600;
+  }
+  .countdown .seg.live .seg__num { color: var(--rojo); }
+
+  /* Three cards (slide 2) */
+  .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .audience-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 22px;
+    padding: 44px 36px;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .audience-card .num {
+    font-family: var(--display); font-weight: 900;
+    font-size: 72px; color: var(--rojo); line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .audience-card .title {
+    font-family: var(--display); font-weight: 800;
+    font-size: 30px; line-height: 1.15; color: var(--blanco);
+  }
+  .audience-card .desc {
+    font-family: var(--font); font-weight: 400;
+    font-size: 20px; line-height: 1.5; color: var(--gris-300);
+    font-style: italic;
+  }
+
+  /* Split 2-column */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; height: 100%; }
+  .split--photo { gap: 0; }
+  .split--photo .col-img { height: 100%; }
+  .split--photo .col-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+
+  /* Numbered list */
+  .num-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 28px; }
+  .num-list li { display: grid; grid-template-columns: 84px 1fr; gap: 28px; align-items: baseline; }
+  .num-list .n {
+    font-family: var(--display); font-weight: 900;
+    font-size: 64px; color: var(--rojo); line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .num-list .t {
+    font-family: var(--display); font-weight: 700;
+    font-size: 34px; line-height: 1.25; color: var(--blanco);
+  }
+  .num-list .t em { font-style: normal; color: var(--rojo); }
+
+  /* Comparison table */
+  .compare {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .compare > * {
+    padding: 26px 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    border-right: 1px solid rgba(255,255,255,0.1);
+    font-family: var(--font); font-size: 22px; font-weight: 500;
+    line-height: 1.35;
+  }
+  .compare > *:nth-child(2n) { border-right: 0; }
+  .compare .head { font-weight: 800; font-size: 24px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gris-400); background: rgba(255,255,255,0.02); }
+  .compare .head.aio { color: var(--rojo); }
+  .compare .cell-aio { color: var(--blanco); }
+  .compare .cell-old { color: var(--gris-400); }
+
+  /* Pros/Cons icon list */
+  .pc { display: flex; flex-direction: column; gap: 18px; }
+  .pc li {
+    list-style: none; display: grid;
+    grid-template-columns: 36px 1fr; gap: 16px; align-items: baseline;
+    font-size: 26px; font-weight: 500; line-height: 1.35;
+  }
+  .pc .x { color: var(--gris-500); font-weight: 800; font-size: 28px; }
+  .pc .c { color: var(--rojo); font-weight: 800; font-size: 28px; }
+  .pc li.no { color: var(--gris-500); text-decoration: line-through; text-decoration-color: rgba(115,115,115,0.5); }
+  .pc li.yes { color: var(--blanco); }
+
+  /* Timeline (slide 45) */
+  .timeline { position: relative; padding: 60px 0 20px; }
+  .timeline__track {
+    position: absolute; left: 5%; right: 5%; top: 92px; height: 4px;
+    background: rgba(255,255,255,0.1); border-radius: 4px;
+  }
+  .timeline__fill {
+    position: absolute; left: 0; top: 0; height: 100%;
+    background: var(--rojo); border-radius: 4px;
+    width: 0; transition: width 1.8s cubic-bezier(.2,.6,.2,1);
+  }
+  .slide.is-active .timeline__fill { width: 100%; }
+  .timeline__steps {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    position: relative;
+  }
+  .timeline__step { text-align: center; padding: 0 24px; }
+  .timeline__step .dot {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--rojo); margin: 0 auto 28px;
+    box-shadow: 0 0 0 6px rgba(250,86,89,0.18);
+  }
+  .timeline__step .when {
+    font-family: var(--display); font-weight: 800; font-size: 32px;
+    color: var(--blanco); letter-spacing: -0.01em; line-height: 1.1;
+  }
+  .timeline__step .what {
+    font-family: var(--font); font-weight: 500; font-size: 20px;
+    color: var(--gris-300); margin-top: 10px;
+  }
+
+  /* Sept A / B (slide 41) */
+  .sept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; height: 100%; }
+  .sept-col { display: flex; flex-direction: column; }
+  .sept-col .photo { width: 100%; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; margin-bottom: 24px; }
+  .sept-col .photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.6) brightness(0.85); }
+  .sept-col.b .photo img { filter: none; }
+  .sept-col .label {
+    font-family: var(--display); font-weight: 800; font-size: 32px;
+    margin-bottom: 18px; letter-spacing: -0.01em;
+    color: var(--gris-400);
+  }
+  .sept-col.b .label { color: var(--rojo); }
+  .sept-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .sept-col li {
+    font-family: var(--font); font-weight: 500;
+    font-size: 19px; line-height: 1.4;
+    color: var(--gris-400);
+    padding-left: 22px; position: relative;
+  }
+  .sept-col li::before { content: '—'; position: absolute; left: 0; color: var(--gris-500); }
+  .sept-col.b li { color: var(--blanco); }
+  .sept-col.b li::before { content: '+'; color: var(--rojo); font-weight: 800; }
+
+  /* Stack 2x2 (slide 44) */
+  .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .stack-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 32px 30px;
+    display: flex; flex-direction: column; gap: 14px;
+    min-height: 220px;
+  }
+  .stack-item .n {
+    font-family: var(--display); font-weight: 900;
+    font-size: 48px; color: var(--rojo); line-height: 1;
+  }
+  .stack-item .h { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.2; color: var(--blanco); }
+  .stack-item .obj { margin-top: auto; font-style: italic; color: var(--gris-500); font-size: 16px; }
+
+  /* Iconos línea (slide 18) */
+  .icon-row { display: flex; justify-content: space-between; gap: 24px; margin: 16px 0 36px; }
+  .icon-row .ic {
+    width: 130px; height: 130px;
+    border: 1.5px solid rgba(255,255,255,0.18);
+    border-radius: 22px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blanco);
+  }
+  .icon-row .ic svg { width: 64px; height: 64px; stroke-width: 1.5; }
+  .icon-row .lbl { display: block; text-align: center; font-size: 14px; color: var(--gris-400); margin-top: 14px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .icon-row .item { display: flex; flex-direction: column; align-items: center; }
+
+  /* Map labels (slide 29) */
+  .map-wrap { position: relative; }
+  .map-label {
+    position: absolute;
+    background: rgba(0,0,0,0.85);
+    border: 1px solid var(--rojo);
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-family: var(--font); font-weight: 600;
+    font-size: 18px; color: var(--blanco);
+    backdrop-filter: blur(4px);
+    white-space: nowrap;
+  }
+  .map-label::before {
+    content: ''; position: absolute;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--rojo); box-shadow: 0 0 0 6px rgba(250,86,89,0.3);
+  }
+  .map-bubble {
+    position: absolute;
+    background: var(--rojo); color: var(--blanco);
+    padding: 22px 32px; border-radius: 18px;
+    font-family: var(--display); font-weight: 800;
+    font-size: 32px;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.5);
+  }
+
+  /* Placeholder image */
+  .ph {
+    width: 100%; height: 100%; min-height: 320px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+    border: 1px dashed rgba(255,255,255,0.18);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--gris-400);
+    text-align: center; padding: 24px;
+  }
+  .ph .ph-eyebrow { font-size: 12px; letter-spacing: 0.24em; color: var(--gris-500); margin-bottom: 14px; text-transform: uppercase; }
+  .ph .ph-name { font-family: var(--display); font-weight: 700; font-size: 28px; color: var(--gris-300); }
+
+  /* Slide-specific photo treatments */
+  .photo-half {
+    width: 100%; height: 100%;
+    border-radius: 16px; overflow: hidden;
+  }
+  .photo-half img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Two-photo split (slide 17) */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; height: 100%; align-items: stretch; }
+  .duo .cell { position: relative; border-radius: 18px; overflow: hidden; }
+  .duo .cell img { width: 100%; height: 100%; object-fit: cover; }
+  .duo .cell .tag {
+    position: absolute; bottom: 24px; left: 24px;
+    background: rgba(0,0,0,0.7); padding: 10px 16px;
+    border-radius: 8px; font-weight: 700; font-size: 18px;
+    backdrop-filter: blur(6px);
+  }
+
+  /* Section divider (block headers) */
+  .block-eyebrow {
+    font-family: var(--display); font-weight: 700;
+    font-size: 16px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--rojo); margin-bottom: 28px;
+  }
+
+  /* utility */
+  .stack { display: flex; flex-direction: column; gap: 24px; }
+  .stack-lg { display: flex; flex-direction: column; gap: 40px; }
+  .row { display: flex; gap: 24px; align-items: center; }
+  .grow { flex: 1; }
+  .text-balance { text-wrap: balance; }
+  .mt-24 { margin-top: 24px; }
+  .mt-40 { margin-top: 40px; }
+  .mt-60 { margin-top: 60px; }
+  .pos-rel { position: relative; }
+
+  /* ============ Iter 2 · new styles ============ */
+
+  /* Slide 39 · Paradox cards (rediseño premium) */
+  .paradox-card {
+    position: relative;
+    border-radius: 22px;
+    padding: 56px 48px;
+    min-height: 280px;
+    display: flex; flex-direction: column; justify-content: center;
+    text-align: left;
+  }
+  .paradox-card--good {
+    background: linear-gradient(180deg, #1f1f1f 0%, #0a0a0a 100%);
+    border: 1px solid rgba(250,86,89,0.25);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5), inset 0 0 60px rgba(250,86,89,0.05);
+  }
+  .paradox-card--hard {
+    background: linear-gradient(180deg, #0d0d0d 0%, #2a0a0c 100%);
+    border: 1px solid rgba(251,191,36,0.25);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5), inset 0 0 60px rgba(251,191,36,0.04);
+  }
+  .paradox-eyebrow {
+    font-family: var(--display); font-weight: 800;
+    font-size: 14px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--rojo);
+    margin-bottom: 28px;
+  }
+  .paradox-eyebrow--amber { color: var(--ambar); }
+  .paradox-body {
+    font-family: var(--font); font-weight: 500;
+    font-size: 28px; line-height: 1.5;
+    color: var(--gris-200);
+    margin: 0;
+  }
+  .paradox-divider {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 18px;
+    width: 72px;
+  }
+  .paradox-divider__line {
+    width: 1.5px; flex: 1;
+    background: linear-gradient(180deg, transparent 0%, var(--rojo) 50%, transparent 100%);
+    min-height: 60px;
+  }
+  .paradox-sun {
+    color: var(--ambar);
+    width: 64px; height: 64px;
+    display: flex; align-items: center; justify-content: center;
+    filter: drop-shadow(0 0 24px rgba(251,191,36,0.5));
+  }
+  .paradox-sun svg { width: 100%; height: 100%; }
+
+  /* Slide 40 · bg-skyline (custom bg for placeholder) */
+  .bg-skyline { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+  .bg-skyline img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bg-skyline::after { content: ''; }
+
+  /* Slide 42 · photo with top-anchored object-position */
+  .bg-photo--top { position: absolute; inset: 0; z-index: 0; }
+  .bg-photo--top img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .bg-photo--top::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.5) 70%, rgba(0,0,0,0.92) 100%);
+  }
+
+  /* Slide 44a-d · Stack cards with image */
+  .grid-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .stack-card {
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    min-height: 0;
+    transition: opacity 400ms ease-out;
+  }
+  .stack-card--on { opacity: 1; }
+  .stack-card--off {
+    opacity: 0.25;
+    background: rgba(255,255,255,0.02);
+    border: 1px dashed rgba(255,255,255,0.12);
+    align-items: center; justify-content: center;
+  }
+  .stack-card--off { min-height: 220px; }
+  .stack-card--off .stack-card__n-off {
+    font-family: var(--display); font-weight: 900;
+    font-size: 96px; color: rgba(255,255,255,0.18);
+    letter-spacing: -0.04em;
+  }
+  .stack-card__img {
+    position: relative;
+    width: 100%; height: 160px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  }
+  .stack-card__img.is-placeholder {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .stack-card__img.is-placeholder::before {
+    content: 'FOTO PENDIENTE';
+    font-family: var(--font); font-size: 11px;
+    letter-spacing: 0.24em; color: var(--gris-500);
+    text-transform: uppercase;
+  }
+  .stack-card__img img { width: 100%; height: 100%; object-fit: cover; }
+  .stack-card__n {
+    position: absolute; top: 12px; left: 14px;
+    background: var(--rojo); color: var(--blanco);
+    font-family: var(--display); font-weight: 900;
+    font-size: 24px; line-height: 1;
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  }
+  .stack-card__body {
+    padding: 18px 22px 20px;
+    display: flex; flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .stack-card__h {
+    font-family: var(--display); font-weight: 700;
+    font-size: 20px; line-height: 1.22; color: var(--blanco);
+  }
+  .stack-card__obj {
+    margin-top: auto;
+    font-style: italic; color: var(--gris-500);
+    font-size: 14px;
+  }
+
+  /* ============ Iter 3 · themes (light / red) ============ */
+
+  /* Theme: LIGHT — fondo blanco, texto negro, acento rojo */
+  .slide[data-theme="light"] { background: var(--blanco); color: var(--negro); }
+  .slide[data-theme="light"] .h-hero,
+  .slide[data-theme="light"] .h-display,
+  .slide[data-theme="light"] .h-headline,
+  .slide[data-theme="light"] .h-title,
+  .slide[data-theme="light"] .h-section { color: var(--negro); }
+  .slide[data-theme="light"] .lead { color: rgba(26,26,26,0.7); }
+  .slide[data-theme="light"] .body { color: rgba(26,26,26,0.82); }
+  .slide[data-theme="light"] .foot { color: rgba(26,26,26,0.5); }
+  .slide[data-theme="light"] .gris { color: rgba(26,26,26,0.45); }
+  .slide[data-theme="light"] .chrome-chip { color: rgba(26,26,26,0.6); }
+  .slide[data-theme="light"] .chrome-logo { color: var(--negro); opacity: 0.75; }
+  .slide[data-theme="light"] .stamp--ghost { color: var(--negro); border-color: rgba(26,26,26,0.25); background: transparent; }
+  .slide[data-theme="light"] .stamp--gold { background: var(--ambar); color: var(--negro); }
+  .slide[data-theme="light"] .block-eyebrow { color: var(--rojo); }
+  .slide[data-theme="light"] .ancla { color: var(--negro); border-left-color: var(--rojo); }
+  .slide[data-theme="light"] .ancla cite { color: rgba(26,26,26,0.55); }
+  .slide[data-theme="light"] .bignum:not(.bignum--red) { color: var(--negro); }
+  .slide[data-theme="light"] .bignum-label { color: rgba(26,26,26,0.6); }
+  .slide[data-theme="light"] .card { background: rgba(26,26,26,0.035); border-color: rgba(26,26,26,0.1); }
+  .slide[data-theme="light"] .card--red { background: rgba(250,86,89,0.08); border-color: rgba(250,86,89,0.35); }
+  .slide[data-theme="light"] .audience-card { background: rgba(26,26,26,0.03); border-color: rgba(26,26,26,0.1); }
+  .slide[data-theme="light"] .audience-card .desc { color: rgba(26,26,26,0.7); }
+  .slide[data-theme="light"] .audience-card .title { color: var(--negro); }
+  .slide[data-theme="light"] .pc li.no { color: rgba(26,26,26,0.5); text-decoration-color: rgba(26,26,26,0.3); }
+  .slide[data-theme="light"] .pc li.yes { color: var(--negro); }
+  .slide[data-theme="light"] .pc .x { color: rgba(26,26,26,0.4); }
+  .slide[data-theme="light"] .num-list .t { color: var(--negro); }
+  .slide[data-theme="light"] .compare > * { border-color: rgba(26,26,26,0.1); color: var(--negro); }
+  .slide[data-theme="light"] .compare .head { color: rgba(26,26,26,0.5); background: rgba(26,26,26,0.025); }
+  .slide[data-theme="light"] .compare .head.aio { color: var(--rojo); }
+  .slide[data-theme="light"] .compare .cell-aio { color: var(--negro); }
+  .slide[data-theme="light"] .compare .cell-old { color: rgba(26,26,26,0.5); }
+
+  /* Theme: RED — gradient coral, texto blanco */
+  .slide[data-theme="red"] {
+    background: linear-gradient(135deg, var(--rojo) 0%, #ff7b7d 100%);
+    color: var(--blanco);
+  }
+  .slide[data-theme="red"] .red { color: var(--blanco); }
+  .slide[data-theme="red"] .lead { color: rgba(255,255,255,0.95); }
+  .slide[data-theme="red"] .foot { color: rgba(255,255,255,0.78); font-style: italic; }
+  .slide[data-theme="red"] .block-eyebrow { color: var(--blanco); }
+  .slide[data-theme="red"] .chrome-chip { color: rgba(255,255,255,0.85); }
+  .slide[data-theme="red"] .chrome-chip .dot { background: var(--blanco); }
+  .slide[data-theme="red"] .chrome-logo { color: var(--blanco); opacity: 0.9; }
+  .slide[data-theme="red"] .stamp { background: var(--blanco); color: var(--rojo); }
+  .slide[data-theme="red"] .stamp--ghost { background: transparent; border-color: rgba(255,255,255,0.5); color: var(--blanco); }
+  .slide[data-theme="red"] .stamp--gold { background: var(--ambar); color: var(--negro); }
+  .slide[data-theme="red"] .ancla {
+    border-left-color: var(--blanco);
+    color: var(--blanco);
+    background: rgba(0,0,0,0.12);
+    padding: 16px 24px;
+    border-radius: 0 14px 14px 0;
+  }
+  .slide[data-theme="red"] .cta {
+    background: var(--blanco); color: var(--rojo);
+    box-shadow: 0 16px 50px rgba(0,0,0,0.25);
+  }
+  .slide[data-theme="red"] .timeline__track { background: rgba(255,255,255,0.25); }
+  .slide[data-theme="red"] .timeline__fill { background: var(--blanco); }
+  .slide[data-theme="red"] .timeline__step .dot {
+    background: var(--blanco);
+    box-shadow: 0 0 0 6px rgba(255,255,255,0.22);
+  }
+  .slide[data-theme="red"] .timeline__step .when { color: var(--blanco); }
+  .slide[data-theme="red"] .timeline__step .what { color: rgba(255,255,255,0.85); }
+  .slide[data-theme="red"] .audience-card {
+    background: rgba(0,0,0,0.12); border-color: rgba(255,255,255,0.18); color: var(--blanco);
+  }
+  .slide[data-theme="red"] .audience-card .desc { color: rgba(255,255,255,0.88); }
+  .slide[data-theme="red"] .audience-card .num { color: var(--blanco); }
+
+  /* ============ Iter 3 · new layout components ============ */
+
+  /* Slide 18 · negocios row (5 fotos) */
+  .biz-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .biz-cell { display: flex; flex-direction: column; gap: 14px; }
+  .biz-photo {
+    width: 100%; aspect-ratio: 4/5;
+    border-radius: 12px; overflow: hidden;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  }
+  .biz-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .biz-lbl {
+    text-align: center;
+    font-family: var(--display); font-weight: 700;
+    font-size: 14px; letter-spacing: 0.22em;
+    color: var(--gris-300); text-transform: uppercase;
+  }
+  .slide[data-theme="light"] .biz-lbl { color: rgba(26,26,26,0.7); }
+
+  /* Slide 19 · split asimétrico 40/60 */
+  .split-asym { display: grid; grid-template-columns: 40% 60%; gap: 64px; height: 100%; align-items: stretch; }
+  .split-asym--photo { gap: 56px; }
+
+  /* Slide 26 · agente tradicional vs AIO */
+  .agente-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; height: 100%; }
+  .agente-col {
+    border-radius: 16px; overflow: hidden;
+    display: flex; flex-direction: column;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .agente-col__photo { width: 100%; aspect-ratio: 16/9; overflow: hidden; }
+  .agente-col__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .agente-col__body { padding: 24px 28px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+  .agente-col__tag {
+    font-family: var(--display); font-weight: 800;
+    font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--gris-400);
+  }
+  .agente-col--aio .agente-col__tag { color: var(--rojo); }
+  .agente-col__h {
+    font-family: var(--display); font-weight: 800;
+    font-size: 26px; line-height: 1.15;
+    color: var(--blanco);
+  }
+  .agente-col__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  .agente-col__list li {
+    display: grid; grid-template-columns: 24px 1fr; gap: 12px;
+    font-size: 15px; line-height: 1.4; color: var(--gris-300);
+  }
+  .agente-col__list li .ic { font-weight: 800; color: var(--gris-500); }
+  .agente-col--aio .agente-col__list li { color: var(--blanco); }
+  .agente-col--aio .agente-col__list li .ic { color: var(--rojo); }
+
+  /* Slide 33 · 3 casos portraits */
+  .casos-row { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr; gap: 28px; }
+  .caso-portrait { display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center; min-height: 0; height: 100%; }
+  .caso-portrait__img {
+    width: 100%; flex: 1; min-height: 0;
+    border-radius: 16px; overflow: hidden;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  }
+  .caso-portrait__img img { width: 100%; height: 100%; object-fit: cover; }
+  .caso-portrait__name {
+    font-family: var(--display); font-weight: 800;
+    font-size: 22px; line-height: 1.1;
+    color: var(--negro);
+  }
+  .caso-portrait__role {
+    font-family: var(--font); font-size: 14px; color: var(--rojo);
+    font-weight: 600; letter-spacing: 0.06em;
+  }
+
+  /* Slide 28/30 · captura RIC premium con shadow rojo */
+  .ric-capture {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(250,86,89,0.18), 0 8px 24px rgba(0,0,0,0.2);
+    position: relative;
+  }
+  .ric-capture img { width: 100%; height: auto; display: block; }
+  .ric-capture .live-pill {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--rojo-urgent); color: var(--blanco);
+    font-family: var(--display); font-weight: 800;
+    font-size: 12px; letter-spacing: 0.2em;
+    padding: 8px 14px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 8px;
+    animation: pulseLive 1.5s ease-in-out infinite;
+  }
+  .ric-capture .live-pill::before {
+    content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--blanco);
+  }
+
+  /* Slide 49 · Q&A final con foto coche + panel rojo + QR */
+  .qa-final { padding: 0 !important; overflow: hidden; }
+  .qa-final__grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    width: 100%; height: 100%;
+  }
+  .qa-final__photo {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  }
+  .qa-final__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .qa-final__brand {
+    position: absolute; bottom: 48px; left: 48px;
+    display: flex; align-items: center; gap: 14px;
+    z-index: 2;
+  }
+  .qa-final__brand-mark {
+    width: 38px; height: 32px;
+    color: var(--blanco);
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6));
+  }
+  .qa-final__brand-mark svg { width: 100%; height: 100%; }
+  .qa-final__brand-txt {
+    font-family: 'Inter', sans-serif; font-weight: 800;
+    font-size: 14px; letter-spacing: 0.3em;
+    color: var(--blanco);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  }
+  .qa-final__panel {
+    background: linear-gradient(135deg, #fa5659 0%, #ff7b7d 100%);
+    color: var(--blanco);
+    display: flex; align-items: center; justify-content: center;
+    padding: 64px;
+  }
+  .qa-final__inner {
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center;
+    max-width: 560px;
+  }
+  .qa-final__h {
+    font-family: var(--display); font-weight: 900;
+    font-size: 76px; line-height: 0.95;
+    letter-spacing: -0.025em;
+    color: var(--blanco);
+    margin: 0;
+  }
+  .qa-final__sub {
+    font-family: var(--font); font-weight: 500;
+    font-size: 22px; line-height: 1.35;
+    color: rgba(255,255,255,0.95);
+    margin-top: 24px;
+    font-style: italic;
+  }
+  .qa-final__qr {
+    width: 220px; height: 220px;
+    background: var(--blanco);
+    border-radius: 14px;
+    padding: 14px;
+    margin: 40px 0 32px;
+    display: grid;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .qa-final__cta-eyebrow {
+    font-family: var(--display); font-weight: 800;
+    font-size: 13px; letter-spacing: 0.28em;
+    color: rgba(255,255,255,0.9);
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .qa-final__url {
+    font-family: var(--display); font-weight: 800;
+    font-size: 26px; letter-spacing: -0.01em;
+    color: var(--blanco);
+    margin-top: 12px;
+    word-break: break-all;
+  }
+  /* ============ Slide 1 · Premium hero (Iter 4) ============ */
+  .slide-1 {
+    background: #000;
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+  }
+  .s1-glow {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 1100px 700px at 50% 55%, rgba(250,86,89,0.30) 0%, rgba(250,86,89,0.10) 38%, transparent 68%),
+      radial-gradient(ellipse 600px 400px at 25% 30%, rgba(250,86,89,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 500px 350px at 78% 70%, rgba(250,86,89,0.10) 0%, transparent 60%);
+    animation: s1-pulse 5s ease-in-out infinite;
+    z-index: 0;
+  }
+  @keyframes s1-pulse {
+    0%, 100% { opacity: 0.85; transform: scale(1); }
+    50%      { opacity: 1.00; transform: scale(1.04); }
+  }
+  .s1-vignette {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 1600px 1100px at 50% 50%, transparent 45%, rgba(0,0,0,0.55) 80%, rgba(0,0,0,0.85) 100%),
+      linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.5) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .s1-grain {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+    background-size: 80px 80px;
+    z-index: 1;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse 1400px 800px at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .s1-content {
+    position: relative;
+    z-index: 5;
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 140px 120px;
+  }
+
+  .s1-pulse {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 20px;
+    background: rgba(250,86,89,0.10);
+    border: 1px solid rgba(250,86,89,0.45);
+    border-radius: 999px;
+    font-family: 'Inter', sans-serif; font-weight: 700;
+    font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--rojo);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 40px rgba(250,86,89,0.25);
+  }
+  .s1-pulse-dot {
+    width: 8px; height: 8px;
+    background: var(--rojo); border-radius: 50%;
+    animation: s1-blink 1.4s ease-in-out infinite;
+    box-shadow: 0 0 14px var(--rojo), 0 0 4px var(--rojo);
+  }
+  @keyframes s1-blink {
+    0%, 60%, 100% { opacity: 1; transform: scale(1); }
+    80%          { opacity: 0.25; transform: scale(0.7); }
+  }
+
+  .s1-amount {
+    display: block;
+    margin: 56px 0 0;
+    font-family: 'Montserrat', sans-serif; font-weight: 900;
+    font-size: 320px; line-height: 0.85;
+    letter-spacing: -0.05em;
+    background: linear-gradient(180deg, #ffffff 0%, #ffffff 55%, #b8b8b8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    filter: drop-shadow(0 12px 70px rgba(250,86,89,0.35));
+    position: relative;
+  }
+  .s1-amount .euro {
+    font-weight: 300;
+    font-style: italic;
+    margin-left: 0.04em;
+    background: linear-gradient(180deg, #fa5659 0%, #ff9b9d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .s1-subtitle {
+    margin: 18px 0 0;
+    font-family: 'Playfair Display', 'Montserrat', serif;
+    font-style: italic; font-weight: 400;
+    font-size: 76px; line-height: 1;
+    letter-spacing: -0.005em;
+    color: rgba(255,255,255,0.92);
+  }
+
+  .s1-countdown {
+    margin-top: 70px;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 22px;
+  }
+  .s1-cd-eyebrow {
+    display: flex; align-items: center; gap: 18px;
+    font-family: 'Inter', sans-serif; font-weight: 700;
+    font-size: 11px; letter-spacing: 0.42em; text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+  .s1-cd-eyebrow::before,
+  .s1-cd-eyebrow::after {
+    content: ''; width: 70px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  }
+  .s1-cd-clock {
+    display: flex; align-items: flex-start; gap: 22px;
+    font-variant-numeric: tabular-nums;
+  }
+  .s1-cd-block {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 14px;
+    min-width: 150px;
+  }
+  .s1-cd-num {
+    font-family: 'Montserrat', sans-serif; font-weight: 800;
+    font-size: 124px; line-height: 0.9;
+    letter-spacing: -0.045em;
+    color: var(--blanco);
+    text-shadow: 0 0 60px rgba(250,86,89,0.35);
+    transition: text-shadow 200ms ease-out;
+  }
+  .s1-cd-num.tick { text-shadow: 0 0 90px rgba(250,86,89,0.7); }
+  .s1-cd-lbl {
+    font-family: 'Inter', sans-serif; font-weight: 700;
+    font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+  .s1-cd-sep {
+    font-family: 'Montserrat', sans-serif; font-weight: 200;
+    font-size: 116px; line-height: 0.9;
+    color: rgba(255,255,255,0.22);
+    margin-top: 2px;
+  }
+
+  .s1-meta {
+    position: absolute; bottom: 96px; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: center;
+    gap: 24px;
+    z-index: 5;
+  }
+  .s1-meta-line {
+    width: 64px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
+  }
+  .s1-meta-line:last-child { background: linear-gradient(90deg, rgba(255,255,255,0.3), transparent); }
+  .s1-meta-txt {
+    font-family: 'Inter', sans-serif; font-weight: 700;
+    font-size: 12px; letter-spacing: 0.42em; text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+  }
+  .s1-meta-txt b { color: var(--blanco); font-weight: 800; }
+
+  .s1-cta {
+    position: absolute; bottom: 52px; left: 0; right: 0;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-style: italic; font-weight: 400;
+    font-size: 15px; letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.4);
+    margin: 0;
+    z-index: 5;
+  }
+
+  /* corner markers · decoration */
+  .s1-corner {
+    position: absolute;
+    width: 28px; height: 28px;
+    border-color: rgba(250,86,89,0.6);
+    z-index: 4;
+  }
+  .s1-corner.tl { top: 40px;    left: 40px;    border-top: 1.5px solid; border-left: 1.5px solid; }
+  .s1-corner.tr { top: 40px;    right: 40px;   border-top: 1.5px solid; border-right: 1.5px solid; }
+  .s1-corner.bl { bottom: 40px; left: 40px;    border-bottom: 1.5px solid; border-left: 1.5px solid; }
+  .s1-corner.br { bottom: 40px; right: 40px;   border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+  /* Hide default chrome on slide 1 — it has its own composition */
+  .slide-1 .chrome-chip,
+  .slide-1 .chrome-logo,
+  .slide-3 .chrome-chip,
+  .slide-3 .chrome-logo { display: none; }
+
+  /* ============ Slide 3 · Apertura editorial (Iter 4) ============ */
+  .slide-3 .s1-amount { font-size: 280px; margin-top: 48px; }
+  .slide-3 .s1-subtitle { font-size: 68px; }
+  .slide-3 .s1-content { padding: 130px 120px 200px; }
+
+  /* Slide 1 merged composition · tighter scale to fit hero + tagline + countdown */
+  .slide-1-content { padding: 88px 120px 220px !important; gap: 0; }
+  .slide-1-content .s1-amount { font-size: 240px; margin-top: 36px; }
+  .slide-1-content .s1-subtitle { font-size: 58px; }
+  .slide-1-content .s3-tagline { margin-top: 36px; gap: 22px; }
+  .slide-1-content .s3-tagline p { font-size: 30px; max-width: 1100px; }
+  .slide-1-content .s1-countdown { margin-top: 48px; gap: 18px; }
+  .slide-1-content .s1-cd-num { font-size: 92px; }
+  .slide-1-content .s1-cd-sep { font-size: 84px; }
+  .slide-1-content .s1-cd-block { min-width: 120px; gap: 10px; }
+
+  /* ============ Deck QR (auto-inyectado en slides ≥38) ============ */
+  .deck-qr {
+    position: absolute;
+    bottom: 40px; right: 40px;
+    top: auto; left: auto;
+    z-index: 40;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 12px;
+    padding: 16px 16px 18px;
+    background: rgba(255,255,255,0.97);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 4px 12px rgba(0,0,0,0.25);
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+  }
+  .deck-qr img {
+    width: 320px; height: 320px;
+    display: block;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .deck-qr__lbl {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    line-height: 1;
+  }
+  .slide[data-theme="red"] .deck-qr .deck-qr__lbl { color: var(--rojo); }
+  /* Slide 49 (qa-final) uses the floating QR card — internal qr is hidden in JS */
+  .deck-qr.is-compact { padding: 14px 14px 16px; gap: 10px; border-radius: 14px; }
+  .deck-qr.is-compact img { width: 200px; height: 200px; }
+  .deck-qr.is-compact .deck-qr__lbl { font-size: 11px; letter-spacing: 0.18em; }
+  /* Top placement variant */
+  .deck-qr.is-top { top: 36px; bottom: auto; }
+
+  .qa-final .deck-qr { display: none; }
+  /* Bring back internal QR inside the red panel, point it to real link via JS */
+  .qa-final #qaFinalQR { display: block; }
+  .qa-final .qa-final__cta-eyebrow,
+  .qa-final .qa-final__url { display: none; }
+
+  .s3-badge {
+    background: rgba(255,255,255,0.05) !important;
+    border-color: rgba(255,255,255,0.20) !important;
+    color: rgba(255,255,255,0.85) !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px);
+  }
+  .s3-badge-dot {
+    width: 7px; height: 7px;
+    background: var(--rojo); border-radius: 50%;
+    box-shadow: 0 0 12px var(--rojo), 0 0 4px var(--rojo);
+  }
+
+  .s3-tagline {
+    margin-top: 64px;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 32px;
+    max-width: 1180px;
+  }
+  .s3-divider-mark {
+    width: 84px; height: 2px;
+    background: var(--rojo);
+    box-shadow: 0 0 16px rgba(250,86,89,0.6);
+  }
+  .s3-tagline p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-weight: 400;
+    font-size: 38px; line-height: 1.35;
+    color: rgba(255,255,255,0.82);
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .s3-speakers {
+    position: absolute; bottom: 76px; left: 0; right: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 18px;
+    z-index: 5;
+  }
+  .s3-speakers-eyebrow {
+    font-family: 'Inter', sans-serif; font-weight: 700;
+    font-size: 11px; letter-spacing: 0.46em; text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    display: flex; align-items: center; gap: 18px;
+  }
+  .s3-speakers-eyebrow::before,
+  .s3-speakers-eyebrow::after {
+    content: ''; width: 50px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  }
+  .s3-speakers-row {
+    display: flex; align-items: center; gap: 32px;
+  }
+  .s3-speaker {
+    font-family: 'Montserrat', sans-serif; font-weight: 700;
+    font-size: 26px; letter-spacing: 0.005em;
+    color: var(--blanco);
+  }
+  .s3-speakers-sep {
+    width: 6px; height: 6px;
+    background: var(--rojo); border-radius: 50%;
+    box-shadow: 0 0 12px var(--rojo);
+  }
+
+</style>
+</head>
+<body>
+
+<deck-stage no-rail>
+
+<!-- ===================== BLOQUE A · DESARROLLO PERSONAL ===================== -->
+
+<!-- 1 · Portada hero -->
+<section class="slide slide--photo" data-block="DESARROLLO PERSONAL" data-screen-label="01 Portada">
+  <div class="bg-photo dark-60"><img src="assets/hero-skyline.png" alt=""></div>
+  <span class="chrome-chip"><span class="dot"></span>Mastermind · 27 mayo 2026</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content" style="padding: 88px 112px; display:flex; flex-direction:column; justify-content:center; height:100%;">
+    <span class="stamp" data-anim="1" style="margin-bottom:36px;">Bloque 1 · Desarrollo personal</span>
+    <h1 class="h-hero" data-anim="2">El Yo de Septiembre</h1>
+    <p class="lead lead--lg mt-24" data-anim="3" style="max-width:1100px; margin-top:36px;">Lo que decidas hoy. Lo que verás el 4 de septiembre.</p>
+    <p class="foot mt-40" data-anim="4" style="margin-top:48px;">Sergio Blanco · Fátima López · 100 días por delante.</p>
+  </div>
+</section>
+
+<!-- 2 · EJERCICIO placeholder -->
+<section class="slide slide--center" data-block="DESARROLLO PERSONAL" data-screen-label="02 Ejercicio apertura">
+  <span class="chrome-chip"><span class="dot"></span>00 · Apertura</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content" style="text-align:center;">
+    <span class="stamp stamp--ghost" data-anim="1" style="margin-bottom:48px;">3 minutos · todos a la vez</span>
+    <h1 class="h-display" data-anim="2"><em style="color:var(--rojo); font-style:normal;">**ejercicio**</em></h1>
+    <p class="foot mt-40" data-anim="3" style="margin-top:48px;">Sergio rellena en vivo.</p>
+  </div>
+</section>
+
+<!-- 3 · Hook countdown 100 días -->
+<section class="slide" data-block="DESARROLLO PERSONAL" data-screen-label="03 100 días">
+  <span class="chrome-chip"><span class="dot"></span>01 · El reloj</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <h2 class="h-hero" data-anim="1" style="font-size:240px;">100 <span class="red">días</span>.</h2>
+    <div class="num-list mt-40" style="margin-top:64px;">
+      <li data-anim="2"><div class="n" style="color:var(--gris-500); font-size:32px;">Hoy</div><div class="t" style="font-size:30px;">Miércoles 27 de mayo.</div></li>
+      <li data-anim="3"><div class="n" style="color:var(--rojo); font-size:32px;">+100d</div><div class="t" style="font-size:30px;"><em>Viernes 4 de septiembre.</em></div></li>
+      <li data-anim="4"><div class="n" style="color:var(--gris-500); font-size:32px;">Spoiler</div><div class="t" style="font-size:30px; color:var(--gris-300);">Van a pasar igual.</div></li>
+    </div>
+    <p class="lead mt-40" data-anim="5" style="margin-top:48px;">La pregunta es <strong style="color:var(--rojo);">quién serás</strong> cuando lleguen.</p>
+  </div>
+</section>
+
+<!-- 4 · La pregunta -->
+<section class="slide" data-block="DESARROLLO PERSONAL" data-screen-label="04 La pregunta">
+  <span class="chrome-chip"><span class="dot"></span>02 · La pregunta</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <h2 class="h-headline" data-anim="1">¿Quién serás el 4 de septiembre?</h2>
+    <div class="sept-grid mt-40" style="margin-top:48px;">
+      <div class="sept-col a" data-anim="2">
+        <div class="label">El que dice…</div>
+        <ul>
+          <li>"Este año sí, en septiembre arranco."</li>
+          <li>"Cuando vuelva de vacaciones, me pongo en serio."</li>
+          <li>"Tengo el verano para descansar y luego sí."</li>
+        </ul>
+      </div>
+      <div class="sept-col b" data-anim="3">
+        <div class="label">El que en septiembre…</div>
+        <ul>
+          <li>Ya está cobrando lo que decidió en mayo.</li>
+          <li>Tiene 2 exclusivas firmadas durante el verano.</li>
+          <li>Vuelve sin presión porque trabajó cuando otros pararon.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot mt-40" data-anim="4" style="margin-top:48px;">Una de las dos versiones va a llegar. Tú decides cuál.</p>
+  </div>
+</section>
+
+<!-- 5 · La supervivencia que te traiciona (iceberg) -->
+<section class="slide slide--photo" data-block="DESARROLLO PERSONAL" data-screen-label="05 Supervivencia">
+  <div class="bg-photo dark"><img src="assets/iceberg-cinematic.jpg" alt=""></div>
+  <span class="chrome-chip"><span class="dot"></span>03 · El cableado</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content" style="padding: 88px 112px; display:flex; flex-direction:column; justify-content:center; height:100%; max-width:1200px;">
+    <span class="block-eyebrow" data-anim="1" style="color:var(--rojo); font-weight:700; font-size:14px; letter-spacing:0.28em; text-transform:uppercase; margin-bottom:24px;">Neurociencia · Bloque 1</span>
+    <h2 class="h-display" data-anim="2">Tu cerebro no quiere que crezcas.<br/><span class="red">Quiere que sobrevivas.</span></h2>
+    <p class="lead lead--lg mt-24" data-anim="3" style="margin-top:32px; max-width:980px;">El 85% de tus decisiones diarias las toma una parte de ti que ni razona. Su único trabajo: ahorrar energía y evitar el peligro.</p>
+    <p class="foot mt-40" data-anim="4" style="margin-top:32px;">Patrick Renvoise & Christophe Morin · SalesBrain.</p>
+    <blockquote class="ancla ancla--big mt-40" data-anim="5" style="margin-top:32px;">"Por eso 'este verano descanso' siempre le gana a 'este verano construyo'."</blockquote>
+  </div>
+</section>
+
+<!-- 6 · Aviso hierbas -->
+<section class="slide" data-block="DESARROLLO PERSONAL" data-screen-label="06 Aviso hierbas">
+  <span class="chrome-chip"><span class="dot"></span>04 · Aviso</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <h2 class="h-headline" data-anim="1">Aviso: hoy toca hierbas.<br/><span class="red">Pero de las útiles.</span></h2>
+    <ol class="num-list mt-40" style="margin-top:48px;">
+      <li data-anim="2"><div class="n">·</div><div class="t">Si has venido por estrategia, aguanta. Esto vale más que cualquier táctica.</div></li>
+      <li data-anim="3"><div class="n">·</div><div class="t">Si te dan pereza estas clases, es justo la que <em>más necesitas</em>.</div></li>
+      <li data-anim="4"><div class="n">·</div><div class="t">No te pido que cambies. Te pido que <em>mires</em>.</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7 · Los dos Yos (Hershfield) -->
+<section class="slide" data-block="DESARROLLO PERSONAL" data-screen-label="07 Dos Yos Hershfield">
+  <span class="chrome-chip"><span class="dot"></span>05 · Future self</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content split">
+    <div class="stack" data-anim="1">
+      <span class="stamp stamp--ghost" style="margin-bottom:24px;">Hal Hershfield · UCLA Anderson</span>
+      <h2 class="h-headline">Tu cerebro trata al Yo de septiembre como a <span class="red">un desconocido</span>.</h2>
+      <p class="lead mt-24" style="margin-top:32px;">Por eso le dejas la mierda. Lo difícil. Lo aplazable. "Ya lo hará él."</p>
+      <p class="foot mt-40">UCLA, 2011 — estudiantes que vieron una foto envejecida de sí mismos ahorraron de media un <strong style="color:var(--rojo);">30% más</strong>.</p>
+    </div>
+    <div data-anim="2" style="display:flex; align-items:center; justify-content:center;">
+      <div class="card card--red" style="width:100%; max-width:480px; text-align:center; padding:64px 40px;">
+        <div class="bignum bignum--red">+30<span style="font-size:0.5em;">%</span></div>
+        <div class="bignum-label" style="margin-top:24px;">Más ahorro al ver vívido al Yo del futuro</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · La factura silenciosa -->
+<section class="slide" data-block="DESARROLLO PERSONAL" data-screen-label="08 Factura silenciosa">
+  <span class="chrome-chip"><span class="dot"></span>06 · Cost of inaction</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <h2 class="h-headline" data-anim="1">La inacción no es gratis.<br/><span class="red">Paga rentas.</span></h2>
+    <div class="grid-2x2 mt-40" style="margin-top:48px; grid-template-columns: 1fr 1fr 1fr;">
+      <div class="stack-item" data-anim="2">
+        <div class="n">1</div>
+        <div class="h">Captación de 280.000 €</div>
+        <div class="obj">al mes</div>
+      </div>
+      <div class="stack-item" data-anim="3">
+        <div class="n">× 100</div>
+        <div class="h">días = 3 operaciones</div>
+        <div class="obj">perdidas en verano</div>
+      </div>
+      <div class="stack-item" data-anim="4" style="background: rgba(250,86,89,0.08); border-color: rgba(250,86,89,0.35);">
+        <div class="n">33.600 €</div>
+        <div class="h">Factura silenciosa</div>
+        <div class="obj">del verano</div>
+      </div>
+    </div>
+    <blockquote class="ancla mt-40" data-anim="5" style="margin-top:48px;">"Kahneman & Tversky (1979): perder duele 2× más que ganar. Por eso esta cifra te incomoda más que ilusionarte con ganarla."<cite>Prospect Theory · Nobel 2002</cite></blockquote>
+  </div>
+</section>
+
+<!-- 9 · La frase del 29 abril -->
+<section class="slide slide--center" data-block="DESARROLLO PERSONAL" data-screen-label="09 Frase 29 abril">
+  <span class="chrome-chip"><span class="dot"></span>07 · Recordatorio</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content" style="text-align:center; max-width:1300px; margin:0 auto;">
+    <span class="stamp stamp--ghost" data-anim="1" style="margin-bottom:48px;">Mastermind · 29 abril 2026</span>
+    <h2 class="h-display" data-anim="2" style="font-family: 'Playfair Display', serif; font-style:italic; font-weight:400;">"Los resultados que estás buscando<br/>están en el trabajo que <span class="red">no estás haciendo</span>."</h2>
+    <p class="lead mt-40" data-anim="3" style="margin-top:64px;">Lo dijimos hace 4 semanas.<br/><strong style="color:var(--rojo);">¿Lo has hecho?</strong></p>
+    <p class="foot mt-40" data-anim="4" style="margin-top:32px;">Cero juicio. Solo te lo recuerdo.</p>
+  </div>
+</section>
+
+<!-- 10 · Identidad antes que resultado -->
+<section class="slide" data-block="DESARROLLO PERSONAL" data-screen-label="10 Identidad">
+  <span class="chrome-chip"><span class="dot"></span>08 · Identidad &gt; resultado</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <h2 class="h-headline" data-anim="1">Deja de querer cerrar exclusivas.<br/><span class="red">Sé el agente que las cierra.</span></h2>
+    <div class="sept-grid mt-40" style="margin-top:48px;">
+      <div class="sept-col a" data-anim="2">
+        <div class="label">"Quiero"</div>
+        <ul>
+          <li>Pone el resultado en el futuro.</li>
+          <li>Permite negociar contigo mismo cada día.</li>
+          <li>Se cae a la mínima excusa.</li>
+        </ul>
+      </div>
+      <div class="sept-col b" data-anim="3">
+        <div class="label">"Soy"</div>
+        <ul>
+          <li>Pone el proceso en el presente.</li>
+          <li>El cerebro automatiza el circuito.</li>
+          <li>Identidad &gt; rendimiento. <em>James Clear</em>.</li>
+        </ul>
+      </div>
+    </div>
+    <blockquote class="ancla mt-40" data-anim="4" style="margin-top:48px;">"Soy el agente que ____."<cite>Completa al chat</cite></blockquote>
+  </div>
+</section>
+
+<!-- 11 · Las 3 decisiones de los próximos 100 días -->
+<section class="slide" data-block="DESARROLLO PERSONAL" data-screen-label="11 Las 3 decisiones">
+  <span class="chrome-chip"><span class="dot"></span>09 · El plan</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <h2 class="h-headline" data-anim="1">Las 3 decisiones de los próximos <span class="red">100 días</span>.</h2>
+    <p class="lead mt-24" data-anim="2" style="margin-top:24px;">Solo 3. Ni 17 ni 12. <em>Tres</em>.</p>
+    <ol class="num-list mt-40" style="margin-top:48px;">
+      <li data-anim="3"><div class="n">1</div><div class="t"><em>Una captación</em> que vas a cazar antes de agosto.</div></li>
+      <li data-anim="4"><div class="n">2</div><div class="t"><em>Un hábito diario</em> que vas a hacer sin negociarte.</div></li>
+      <li data-anim="5"><div class="n">3</div><div class="t"><em>Una renuncia</em> que vas a sostener aunque pique.</div></li>
+    </ol>
+    <p class="foot mt-40" data-anim="6" style="margin-top:48px;">Si haces estas tres y nada más, septiembre será otro.</p>
+  </div>
+</section>
+
+<!-- 12 · Decisión 1 · La captación -->
+<section class="slide" data-block="DESARROLLO PERSONAL" data-screen-label="12 Decisión 1 Captación">
+  <span class="chrome-chip"><span class="dot"></span>10 · Decisión 1</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <span class="stamp" data-anim="1" style="margin-bottom:24px;">Decisión 1 · La captación</span>
+    <h2 class="h-headline" data-anim="2">Elige tu inmueble del verano. <span class="red">Hoy. Con nombre.</span></h2>
+    <ul class="pc mt-40" style="margin-top:48px;">
+      <li class="no" data-anim="3"><span class="x">×</span><span>"Voy a captar más." Eso ya no funciona.</span></li>
+      <li class="yes" data-anim="4"><span class="c">+</span><span>Una calle. Un edificio. Un propietario que ya tienes en el radar.</span></li>
+      <li class="yes" data-anim="5"><span class="c">+</span><span>Si no tienes nombre, lo tienes en 48 horas. O no juega.</span></li>
+    </ul>
+    <blockquote class="ancla mt-40" data-anim="6" style="margin-top:48px;">"Pepe Ibáñez firmó su 1ª exclusiva en 45 días porque tenía nombre y dirección desde el día 1."<cite>Caso real AIO</cite></blockquote>
+  </div>
+</section>
+
+<!-- 13 · Decisión 2 · El hábito -->
+<section class="slide" data-block="DESARROLLO PERSONAL" data-screen-label="13 Decisión 2 Hábito">
+  <span class="chrome-chip"><span class="dot"></span>11 · Decisión 2</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <span class="stamp" data-anim="1" style="margin-bottom:24px;">Decisión 2 · El hábito</span>
+    <h2 class="h-headline" data-anim="2">Un hábito. Innegociable. <span class="red">100 días seguidos.</span></h2>
+    <div class="grid-2x2 mt-40" style="margin-top:48px; grid-template-columns: 1fr 1fr 1fr;">
+      <div class="stack-item" data-anim="3">
+        <div class="n">A</div>
+        <div class="h">30 min de contenido al día</div>
+        <div class="obj">para Instagram o YouTube</div>
+      </div>
+      <div class="stack-item" data-anim="4">
+        <div class="n">B</div>
+        <div class="h">10 valoraciones a la semana</div>
+        <div class="obj">presenciales o telemáticas</div>
+      </div>
+      <div class="stack-item" data-anim="5">
+        <div class="n">C</div>
+        <div class="h">5 audios WhatsApp al día</div>
+        <div class="obj">a propietarios de tu BBDD</div>
+      </div>
+    </div>
+    <p class="foot mt-40" data-anim="6" style="margin-top:48px;">Stanford · Knutson 2007: la dopamina se libera <em>antes</em> de la recompensa. Los primeros 21 días duelen. Después tu propio cerebro te empuja.</p>
+    <blockquote class="ancla mt-40" data-anim="6" style="margin-top:24px;">"El día que no te apetezca, ese día cuenta doble."</blockquote>
+  </div>
+</section>
+
+<!-- 14 · Decisión 3 · La renuncia -->
+<section class="slide" data-block="DESARROLLO PERSONAL" data-screen-label="14 Decisión 3 Renuncia">
+  <span class="chrome-chip"><span class="dot"></span>12 · Decisión 3</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <span class="stamp" data-anim="1" style="margin-bottom:24px;">Decisión 3 · La renuncia</span>
+    <h2 class="h-headline" data-anim="2">Lo que dejas de hacer pesa más que <span class="red">lo que empiezas</span>.</h2>
+    <p class="lead mt-24" data-anim="3" style="margin-top:24px;">¿A qué le dices NO los próximos 100 días?</p>
+    <ul class="pc mt-40" style="margin-top:48px;">
+      <li class="no" data-anim="4"><span class="x">×</span><span>Al lateral que te ofrecieron.</span></li>
+      <li class="no" data-anim="4"><span class="x">×</span><span>Al curso paralelo "que es solo una semana".</span></li>
+      <li class="no" data-anim="5"><span class="x">×</span><span>Al "voy a montar también IA".</span></li>
+      <li class="no" data-anim="5"><span class="x">×</span><span>A las dos horas de scroll cada noche.</span></li>
+    </ul>
+    <blockquote class="ancla ancla--big mt-40" data-anim="6" style="margin-top:48px;">"Foco no es elegir. Foco es <span class="red">renunciar</span>. El plan B sabotea el plan A."<cite>Will Smith</cite></blockquote>
+  </div>
+</section>
+
+<!-- 15 · La carta al Yo de Septiembre -->
+<section class="slide" data-block="DESARROLLO PERSONAL" data-screen-label="15 Carta Yo Sept">
+  <span class="chrome-chip"><span class="dot"></span>13 · Ejercicio</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <span class="stamp stamp--live" data-anim="1" style="margin-bottom:24px;">EN DIRECTO · 3 min · cronómetro</span>
+    <h2 class="h-headline" data-anim="2">La carta al Yo de Septiembre.</h2>
+    <ol class="num-list mt-40" style="margin-top:48px;">
+      <li data-anim="3"><div class="n">1</div><div class="t">Coge papel. O notas del móvil.</div></li>
+      <li data-anim="4"><div class="n">2</div><div class="t">Escribe una carta de <em>5 líneas</em> al Yo del 4 de septiembre.</div></li>
+      <li data-anim="5"><div class="n">3</div><div class="t">Empieza por: <em>"Cuando me leas, ya habrás…"</em></div></li>
+    </ol>
+    <p class="foot mt-40" data-anim="6" style="margin-top:48px;">No la enseñes. Es para ti. Pero hazla.</p>
+  </div>
+</section>
+
+<!-- 16 · El compromiso público -->
+<section class="slide" data-block="DESARROLLO PERSONAL" data-screen-label="16 Compromiso público">
+  <span class="chrome-chip"><span class="dot"></span>14 · Compromiso</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <span class="stamp stamp--live" data-anim="1" style="margin-bottom:24px;">CHAT · Ahora</span>
+    <h2 class="h-headline" data-anim="2">Una frase al chat. <span class="red">Ahora.</span></h2>
+    <div class="grid-2x2 mt-40" style="margin-top:48px; grid-template-columns: 1fr 1fr 1fr;">
+      <div class="stack-item" data-anim="3">
+        <div class="n">1</div>
+        <div class="h">Mi captación:</div>
+        <div class="obj">_________________</div>
+      </div>
+      <div class="stack-item" data-anim="4">
+        <div class="n">2</div>
+        <div class="h">Mi hábito:</div>
+        <div class="obj">_________________</div>
+      </div>
+      <div class="stack-item" data-anim="5">
+        <div class="n">3</div>
+        <div class="h">Mi renuncia:</div>
+        <div class="obj">_________________</div>
+      </div>
+    </div>
+    <p class="foot mt-40" data-anim="6" style="margin-top:48px;">Cialdini · *Influence*: la promesa pública multiplica el cumplimiento <strong style="color:var(--rojo);">hasta 10×</strong>. La semana que viene preguntamos. Sin drama. Solo verdad.</p>
+  </div>
+</section>
+
+<!-- 17 · El espejo (foto público evento) -->
+<section class="slide slide--photo" data-block="DESARROLLO PERSONAL" data-screen-label="17 El espejo">
+  <div class="bg-photo dark-bottom"><img src="assets/event_audience.jpg" alt=""></div>
+  <span class="chrome-chip"><span class="dot"></span>15 · La tribu</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content" style="padding: 88px 112px; display:flex; flex-direction:column; justify-content:flex-end; height:100%;">
+    <h2 class="h-display" data-anim="1" style="max-width:1200px;">No estás solo.<br/><span class="red">Pero tampoco estás esperando.</span></h2>
+    <p class="lead lead--lg mt-24" data-anim="2" style="margin-top:32px; max-width:1100px;">A nadie en tu entorno le importa tu 4 de septiembre tanto como te importa a ti. Por eso este chat existe. Por eso esta tribu existe.</p>
+    <p class="foot mt-40" data-anim="3" style="margin-top:24px;">Aquí sí preguntamos. Aquí sí pasa lista.</p>
+  </div>
+</section>
+
+<!-- 18 · Frase ancla cierre Bloque A -->
+<section class="slide slide--center" data-block="DESARROLLO PERSONAL" data-screen-label="18 Cierre bloque A">
+  <span class="chrome-chip"><span class="dot"></span>Fin · Bloque 1</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content" style="text-align:center; max-width:1400px; margin:0 auto;">
+    <span class="stamp stamp--gold" data-anim="1" style="margin-bottom:48px;">Transición</span>
+    <h2 class="h-display" data-anim="2" style="font-family:'Playfair Display', serif; font-style:italic; font-weight:400;">"Si supieras lo que tu cerebro<br/>está haciendo en cada llamada de venta,<br/><span class="red">venderías diferente</span>."</h2>
+    <p class="lead mt-40" data-anim="3" style="margin-top:64px;">Vamos a la segunda parte: <strong>la neurociencia aplicada a vender</strong>.</p>
+  </div>
+</section>
+
+<!-- ===================== BLOQUE B · NEUROCIENCIA APLICADA A VENTAS ===================== -->
+
+<!-- 19 · Título bloque -->
+<section class="slide slide--photo" data-block="NEUROCIENCIA VENTAS" data-screen-label="19 Título bloque B">
+  <div class="bg-photo dark"><img src="assets/iceberg-cinematic.jpg" alt=""></div>
+  <span class="chrome-chip"><span class="dot"></span>Bloque 2</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content" style="padding: 88px 112px; display:flex; flex-direction:column; justify-content:center; height:100%;">
+    <span class="block-eyebrow" data-anim="1" style="color:rgba(255,255,255,0.7); font-weight:700; font-size:14px; letter-spacing:0.28em; text-transform:uppercase; margin-bottom:24px;">Bloque 2 · Neurociencia</span>
+    <h2 class="h-display" data-anim="2">Neurociencia aplicada<br/>a <span class="red">cerrar ventas</span>.</h2>
+    <p class="lead lead--lg mt-24" data-anim="3" style="margin-top:32px; max-width:1100px;">Lo mismo que te traiciona a ti, traiciona a tu cliente. Si entiendes el mecanismo, vendes diferente.</p>
+  </div>
+</section>
+
+<!-- 20 · Tu cerebro vende como sobrevive -->
+<section class="slide" data-block="NEUROCIENCIA VENTAS" data-screen-label="20 Vender como sobrevives">
+  <span class="chrome-chip"><span class="dot"></span>16 · Cerebro reptiliano</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content split">
+    <div class="stack" data-anim="1">
+      <span class="stamp stamp--ghost" style="margin-bottom:24px;">Renvoise & Morin · SalesBrain</span>
+      <h2 class="h-headline">Tu cliente decide con la <span class="red">misma parte del cerebro</span> con la que decides tú.</h2>
+      <p class="lead mt-24" style="margin-top:32px;">No con la razón. Con el reptiliano. Cero palabras, todo imagen, contraste y emoción.</p>
+      <blockquote class="ancla mt-40" style="margin-top:32px;">"El nervio óptico es 50× más rápido que el auditivo. Lo que ve, decide. Lo que oye, justifica."</blockquote>
+    </div>
+    <div data-anim="2" style="display:flex; align-items:center; justify-content:center;">
+      <div class="card" style="width:100%; max-width:480px; padding:48px 36px;">
+        <div class="bignum-label" style="margin-bottom:24px;">Los 6 estímulos que sí compran</div>
+        <ol class="num-list" style="gap:14px;">
+          <li><div class="n" style="font-size:24px; color:var(--rojo);">1</div><div class="t" style="font-size:20px;">Self-centered (tú, no nosotros)</div></li>
+          <li><div class="n" style="font-size:24px; color:var(--rojo);">2</div><div class="t" style="font-size:20px;">Contraste (antes/después)</div></li>
+          <li><div class="n" style="font-size:24px; color:var(--rojo);">3</div><div class="t" style="font-size:20px;">Tangible (cifras, casos)</div></li>
+          <li><div class="n" style="font-size:24px; color:var(--rojo);">4</div><div class="t" style="font-size:20px;">Principio y final</div></li>
+          <li><div class="n" style="font-size:24px; color:var(--rojo);">5</div><div class="t" style="font-size:20px;">Visual &gt; texto</div></li>
+          <li><div class="n" style="font-size:24px; color:var(--rojo);">6</div><div class="t" style="font-size:20px;">Emoción (sin emoción no hay decisión)</div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 · El precio duele literalmente (Knutson) -->
+<section class="slide" data-block="NEUROCIENCIA VENTAS" data-screen-label="21 Precio duele Knutson">
+  <span class="chrome-chip"><span class="dot"></span>17 · Knutson · Stanford</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <h2 class="h-headline" data-anim="1">El precio <span class="red">duele literalmente</span>.</h2>
+    <p class="lead mt-24" data-anim="2" style="margin-top:24px;">Stanford 2007 (*Neuron*): se puede predecir si vas a comprar varios segundos antes de que lo decidas.</p>
+    <div class="grid-2x2 mt-40" style="margin-top:48px;">
+      <div class="stack-item" data-anim="3" style="background: rgba(16,185,129,0.06); border-color: rgba(16,185,129,0.3);">
+        <div class="n" style="color:var(--verde);">+</div>
+        <div class="h">Núcleo accumbens</div>
+        <div class="obj">Se activa con el deseo del producto. Dopamina. Anticipación de recompensa.</div>
+      </div>
+      <div class="stack-item" data-anim="4" style="background: rgba(250,86,89,0.08); border-color: rgba(250,86,89,0.35);">
+        <div class="n" style="color:var(--rojo);">−</div>
+        <div class="h">Ínsula</div>
+        <div class="obj">Se activa con el precio percibido como excesivo. La misma zona que procesa el dolor físico.</div>
+      </div>
+    </div>
+    <blockquote class="ancla ancla--big mt-40" data-anim="5" style="margin-top:48px;">"Compra = deseo &gt; dolor del precio. No compra = ínsula gana. Tu trabajo es activar el deseo <em>antes</em> de mostrar el precio."</blockquote>
+  </div>
+</section>
+
+<!-- 22 · Loss aversion: perder duele 2x -->
+<section class="slide" data-block="NEUROCIENCIA VENTAS" data-screen-label="22 Loss aversion 2x">
+  <span class="chrome-chip"><span class="dot"></span>18 · Aversión a la pérdida</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content split">
+    <div class="stack" data-anim="1">
+      <span class="stamp stamp--ghost" style="margin-bottom:24px;">Kahneman & Tversky · Nobel 2002</span>
+      <h2 class="h-headline">El dolor de perder es <span class="red">2× la alegría de ganar</span>.</h2>
+      <p class="lead mt-24" style="margin-top:32px;">Si vendes solo prometiendo ganancia, vendes a la mitad de potencia. Tu propietario no firma porque ve riesgo, no porque no vea oportunidad.</p>
+      <blockquote class="ancla mt-40" style="margin-top:32px;">"El propietario se queda con su agencia mala porque cambiar implica riesgo. Tu trabajo: convertir <em>quedarse</em> en la opción arriesgada."</blockquote>
+    </div>
+    <div data-anim="2" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px;">
+      <div class="card" style="width:100%; max-width:420px; text-align:center; padding:40px 32px;">
+        <div class="bignum bignum--md" style="color:var(--verde);">+1</div>
+        <div class="bignum-label" style="margin-top:16px;">Alegría de ganar</div>
+      </div>
+      <div class="card card--red" style="width:100%; max-width:420px; text-align:center; padding:40px 32px;">
+        <div class="bignum bignum--md bignum--red">−2</div>
+        <div class="bignum-label" style="margin-top:16px;">Dolor de perder lo mismo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 · El orden de Knutson (presentación de propuesta) -->
+<section class="slide" data-block="NEUROCIENCIA VENTAS" data-screen-label="23 Orden Knutson propuesta">
+  <span class="chrome-chip"><span class="dot"></span>19 · Orden en la propuesta</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <h2 class="h-headline" data-anim="1">Aplicado a tu próxima valoración con un propietario.</h2>
+    <div class="compare mt-40" style="margin-top:48px;">
+      <div class="head">Cómo lo hace el agente medio</div>
+      <div class="head aio">Cómo lo hace el agente AIO</div>
+      <div class="cell-old">1. Llega, saluda, mide y se va.</div>
+      <div class="cell-aio">1. Activa deseo: caso del piso de al lado vendido en 3 semanas.</div>
+      <div class="cell-old">2. Envía valoración por WhatsApp en 24h.</div>
+      <div class="cell-aio">2. Mecanismo: cómo lo hacemos (online, BBDD compradores, RIC).</div>
+      <div class="cell-old">3. Manda honorarios al final.</div>
+      <div class="cell-aio">3. Compara con la alternativa peor (agencia tradicional).</div>
+      <div class="cell-old">4. Espera a que el propietario decida.</div>
+      <div class="cell-aio">4. Honorarios al final, con la propuesta de valor ya integrada.</div>
+    </div>
+    <p class="foot mt-40" data-anim="5" style="margin-top:32px;">Knutson: si el precio llega antes que el deseo, la ínsula bloquea. Si llega después, el accumbens ya ha ganado.</p>
+  </div>
+</section>
+
+<!-- 24 · Compromiso pequeño = venta grande (Cialdini escalera) -->
+<section class="slide" data-block="NEUROCIENCIA VENTAS" data-screen-label="24 Escalera compromiso">
+  <span class="chrome-chip"><span class="dot"></span>20 · Escalera Cialdini</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <h2 class="h-headline" data-anim="1">Compromiso pequeño = <span class="red">venta grande</span>.</h2>
+    <p class="lead mt-24" data-anim="2" style="margin-top:24px;">Cialdini: lo que el propietario te dice que SÍ, primero pequeño, lo cumple después grande.</p>
+    <ol class="num-list mt-40" style="margin-top:48px;">
+      <li data-anim="3"><div class="n">1</div><div class="t">"¿Estaríamos de acuerdo en que el precio justo importa más que el precio alto?" — <em>Sí pequeño.</em></div></li>
+      <li data-anim="4"><div class="n">2</div><div class="t">"¿Te parece si te enseño 3 ventas reales de tu zona antes de hablar de honorarios?" — <em>Sí mediano.</em></div></li>
+      <li data-anim="5"><div class="n">3</div><div class="t">"Si la propuesta encaja, ¿estarías dispuesto a firmar exclusiva hoy o prefieres mañana?" — <em>Sí grande.</em></div></li>
+    </ol>
+    <blockquote class="ancla mt-40" data-anim="6" style="margin-top:48px;">"La firma de hoy se construye con los 'síes' pequeños de la última hora. No se arranca, se construye."</blockquote>
+  </div>
+</section>
+
+<!-- 25 · Check 6 puntos -->
+<section class="slide" data-block="NEUROCIENCIA VENTAS" data-screen-label="25 Check 6 puntos">
+  <span class="chrome-chip"><span class="dot"></span>21 · Auditoría de venta</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <h2 class="h-headline" data-anim="1">Antes de tu próxima propuesta, <span class="red">audítala</span>.</h2>
+    <div class="grid-2x2 mt-40" style="margin-top:48px;">
+      <div class="stack-item" data-anim="2"><div class="n">1</div><div class="h">¿Le habla al reptiliano?</div><div class="obj">Self-centered + contraste + concreto + visual + emoción.</div></div>
+      <div class="stack-item" data-anim="3"><div class="n">2</div><div class="h">¿Hay loss frame, no solo gain?</div><div class="obj">Lo que pierde si no actúa + lo que gana.</div></div>
+      <div class="stack-item" data-anim="4"><div class="n">3</div><div class="h">¿Precio después del deseo?</div><div class="obj">Knutson: el orden cambia la decisión.</div></div>
+      <div class="stack-item" data-anim="5"><div class="n">4</div><div class="h">¿Yo del futuro vívido?</div><div class="obj">Fecha, foto, cifra concreta. No "el futuro".</div></div>
+      <div class="stack-item" data-anim="6"><div class="n">5</div><div class="h">¿Identidad antes que técnica?</div><div class="obj">"El agente que vende rápido" &gt; "vender rápido".</div></div>
+      <div class="stack-item" data-anim="6"><div class="n">6</div><div class="h">¿Pides compromiso pequeño?</div><div class="obj">Cialdini: foot-in-the-door antes de cerrar.</div></div>
+    </div>
+    <p class="foot mt-40" data-anim="6" style="margin-top:32px;">Si fallan 3+, reescribe tu propuesta antes de presentarla.</p>
+  </div>
+</section>
+
+<!-- ===================== BLOQUE C · ROLE PLAY EXCLUSIVAS ===================== -->
+
+<!-- 26 · Título bloque -->
+<section class="slide slide--photo" data-block="ROLE PLAY" data-screen-label="26 Título bloque C">
+  <div class="bg-photo dark"><img src="assets/event_handshake.jpg" alt=""></div>
+  <span class="chrome-chip"><span class="dot"></span>Bloque 3</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content" style="padding: 88px 112px; display:flex; flex-direction:column; justify-content:center; height:100%;">
+    <span class="block-eyebrow" data-anim="1" style="color:rgba(255,255,255,0.7); font-weight:700; font-size:14px; letter-spacing:0.28em; text-transform:uppercase; margin-bottom:24px;">Bloque 3 · Role play en vivo</span>
+    <h2 class="h-display" data-anim="2">Role play real:<br/>cerrar una <span class="red">exclusiva</span>.</h2>
+    <p class="lead lead--lg mt-24" data-anim="3" style="margin-top:32px; max-width:1100px;">Tres escenas. Tres objeciones reales del propietario. Aplicamos lo aprendido hoy.</p>
+  </div>
+</section>
+
+<!-- 27 · Escena 1 · "Tengo otra inmobiliaria" -->
+<section class="slide" data-block="ROLE PLAY" data-screen-label="27 Escena 1 otra inmo">
+  <span class="chrome-chip"><span class="dot"></span>22 · Escena 1</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <span class="stamp" data-anim="1" style="margin-bottom:24px;">Escena 1 · Objeción · status quo</span>
+    <h2 class="h-headline" data-anim="2">Propietario: <em style="color:var(--gris-400);">"Es que ya <span class="red">tengo otra inmobiliaria</span> con la casa."</em></h2>
+    <div class="compare mt-40" style="margin-top:48px;">
+      <div class="head">Respuesta del agente medio</div>
+      <div class="head aio">Respuesta neuro-aplicada</div>
+      <div class="cell-old">"Bueno, si en algún momento no funciona, me llamas."<br/><span style="color:var(--gris-500); font-size:18px;">(Te despide en 30 segundos.)</span></div>
+      <div class="cell-aio">"Entiendo. Mientras la tienes ahí, ¿cuántas visitas reales has tenido en las últimas 4 semanas? … Vale. ¿Y cuántas valoraciones reales con datos comparables de la zona te han mandado? … Vale. Mira, te enseño en 3 minutos lo que recibirías con nosotros sin firmar nada. Si después prefieres seguir con ellos, te doy yo el feedback de tu propia agencia gratis."<br/><span style="color:var(--gris-400); font-size:18px;">(Activas loss aversion + compromiso pequeño + reciprocidad.)</span></div>
+    </div>
+    <blockquote class="ancla mt-40" data-anim="5" style="margin-top:32px;">"No le quitas la inmobiliaria. Le abres los ojos. Y entonces te la pide él."</blockquote>
+  </div>
+</section>
+
+<!-- 28 · Escena 2 · "Yo lo vendo solo" -->
+<section class="slide" data-block="ROLE PLAY" data-screen-label="28 Escena 2 vendo solo">
+  <span class="chrome-chip"><span class="dot"></span>23 · Escena 2</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <span class="stamp" data-anim="1" style="margin-bottom:24px;">Escena 2 · Objeción · ego + ahorro</span>
+    <h2 class="h-headline" data-anim="2">Propietario: <em style="color:var(--gris-400);">"Yo lo <span class="red">vendo solo</span>, así me ahorro los honorarios."</em></h2>
+    <div class="compare mt-40" style="margin-top:48px;">
+      <div class="head">Respuesta del agente medio</div>
+      <div class="head aio">Respuesta neuro-aplicada</div>
+      <div class="cell-old">"Es que es más complicado de lo que parece, eh."<br/><span style="color:var(--gris-500); font-size:18px;">(Le atacas. Defiende su decisión más fuerte.)</span></div>
+      <div class="cell-aio">"Por supuesto que puedes. La pregunta no es si puedes. Es a qué precio acabas vendiendo y en cuántos meses. Mira, estos son los 3 últimos pisos que han salido en Idealista en tu calle por propietario. ¿Sabes cuánto bajaron antes de firmar? Un 11%, un 9% y un 14%. Sobre 300.000€, eso son 27.000€ — más del triple de cualquier honorario que te pueda cobrar yo. ¿Hablamos de cómo evitarlo?"<br/><span style="color:var(--gris-400); font-size:18px;">(Loss frame con dato concreto + caso real + pregunta de compromiso.)</span></div>
+    </div>
+    <blockquote class="ancla mt-40" data-anim="5" style="margin-top:32px;">"El propietario no se ahorra honorarios. Los paga en bajada de precio. Y nadie se lo había contado así."</blockquote>
+  </div>
+</section>
+
+<!-- 29 · Escena 3 · "Los honorarios son altos" -->
+<section class="slide" data-block="ROLE PLAY" data-screen-label="29 Escena 3 honorarios">
+  <span class="chrome-chip"><span class="dot"></span>24 · Escena 3</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <span class="stamp" data-anim="1" style="margin-bottom:24px;">Escena 3 · Objeción · precio del servicio</span>
+    <h2 class="h-headline" data-anim="2">Propietario: <em style="color:var(--gris-400);">"Tus honorarios son <span class="red">muy altos</span>, otros cobran un 3%."</em></h2>
+    <div class="compare mt-40" style="margin-top:48px;">
+      <div class="head">Respuesta del agente medio</div>
+      <div class="head aio">Respuesta neuro-aplicada</div>
+      <div class="cell-old">"Es que la calidad cuesta…" o peor: bajar al 3% para cerrar.<br/><span style="color:var(--gris-500); font-size:18px;">(Activas la ínsula del propietario justo cuando ibas ganando con el accumbens.)</span></div>
+      <div class="cell-aio">"Entiendo. Si lo único que cambia es el porcentaje, claro que parece alto. Pero compara: tu zona se firma en 6 meses de media y mi última operación se cerró en 38 días. Sobre 300.000€, cada mes que tu piso está en el mercado son entre 1.500 y 3.000€ de coste de oportunidad. Lo que ahorras en honorarios lo pierdes en tiempo. Y lo gano en valor para ti — no en porcentaje."<br/><span style="color:var(--gris-400); font-size:18px;">(Reframe del precio + caso real + ancla temporal + identidad de agente diferente.)</span></div>
+    </div>
+    <blockquote class="ancla mt-40" data-anim="5" style="margin-top:32px;">"No defiendas tu precio. Re-encuádralo. El precio no es alto: el de los otros es caro en tiempo."</blockquote>
+  </div>
+</section>
+
+<!-- 30 · Cómo entrenar role play -->
+<section class="slide" data-block="ROLE PLAY" data-screen-label="30 Cómo entrenar">
+  <span class="chrome-chip"><span class="dot"></span>25 · Cómo entrenar esto</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content stack-lg" style="height:100%; justify-content:center;">
+    <h2 class="h-headline" data-anim="1">Esto se entrena. <span class="red">No se improvisa.</span></h2>
+    <p class="lead mt-24" data-anim="2" style="margin-top:24px;">El cerebro reptiliano del propietario solo cede ante un agente con respuestas <em>automatizadas</em>. Si dudas, dudas todos.</p>
+    <ol class="num-list mt-40" style="margin-top:48px;">
+      <li data-anim="3"><div class="n">1</div><div class="t">Elige <em>una objeción</em> de estas tres a la semana.</div></li>
+      <li data-anim="4"><div class="n">2</div><div class="t">Repite la respuesta neuro-aplicada <em>10 veces en voz alta</em> antes de cada llamada.</div></li>
+      <li data-anim="5"><div class="n">3</div><div class="t">Haz role play en pareja con otro alumno AIO en Discord. <em>15 min, dos veces por semana</em>.</div></li>
+      <li data-anim="6"><div class="n">4</div><div class="t">Graba tu propia respuesta en audio. Escúchala. Ajusta el tono.</div></li>
+    </ol>
+    <blockquote class="ancla mt-40" data-anim="6" style="margin-top:32px;">"En septiembre, no será el que más sepa el que firmará exclusivas. Será el que más haya entrenado estas 3 respuestas."</blockquote>
+  </div>
+</section>
+
+<!-- ===================== CIERRE ===================== -->
+
+<!-- 31 · Frase célebre de cierre -->
+<section class="slide slide--center" data-block="CIERRE" data-screen-label="31 Frase de cierre">
+  <span class="chrome-chip"><span class="dot"></span>Fin</span>
+  <div class="chrome-logo"><img src="assets/aio-logo-mark.svg" width="32" alt="AIO"/><span>AIO</span></div>
+  <div class="content" style="text-align:center; max-width:1500px; margin:0 auto;">
+    <span class="stamp stamp--gold" data-anim="1" style="margin-bottom:64px;">Para cerrar</span>
+    <h2 class="h-hero" data-anim="2" style="font-family:'Playfair Display', serif; font-style:italic; font-weight:400; font-size:120px; line-height:1.05;">"La mejor manera<br/>de predecir el futuro<br/>es <span class="red">crearlo</span>."</h2>
+    <p class="lead lead--lg mt-40" data-anim="3" style="margin-top:64px; font-size:24px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gris-400); font-weight:600;">Peter Drucker</p>
+    <p class="foot mt-40" data-anim="4" style="margin-top:48px; font-style:normal; color:var(--gris-300); font-size:20px;">Nos vemos en septiembre.<br/>O aquí el miércoles que viene, rindiendo cuentas.</p>
+  </div>
+</section>
+
+</deck-stage>
+
+<!-- Notas locución (toggle con 'i') -->
+<div class="notes-overlay" id="notesOverlay"></div>
+
+<!-- Barra de progreso -->
+<div class="deck-progress"><div class="deck-progress__bar" id="deckProgressBar"></div></div>
+
+<!-- Motor deck-stage (reutilizado del directo 6.000€ antes de verano) -->
+<script src="deck-stage.js"></script>
+
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+
+  // Active class on current slide
+  function applyActive() {
+    const idx = parseInt(new URLSearchParams(location.search).get('slide') || '0', 10);
+    slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+    const bar = document.getElementById('deckProgressBar');
+    if (bar) bar.style.width = ((idx + 1) / slides.length * 100) + '%';
+  }
+  applyActive();
+  document.querySelector('deck-stage')?.addEventListener('slidechange', applyActive);
+  window.addEventListener('message', (ev) => { if (ev.data && typeof ev.data.slideIndexChanged === 'number') applyActive(); });
+
+  // Frase ancla overlay (tecla 'i')
+  const notes = document.getElementById('notesOverlay');
+  let notesOn = false;
+  function showAncla(idx) {
+    const s = slides[idx]; if (!s || !notes) return;
+    const q = s.querySelector('.ancla');
+    if (q && notesOn) {
+      notes.textContent = q.textContent.trim();
+      notes.classList.add('visible');
+    } else {
+      notes.classList.remove('visible');
+    }
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.key && e.key.toLowerCase() === 'i') {
+      notesOn = !notesOn;
+      const idx = parseInt(new URLSearchParams(location.search).get('slide') || '0', 10);
+      showAncla(idx);
+    }
+  });
+  window.addEventListener('message', (ev) => {
+    if (ev.data && typeof ev.data.slideIndexChanged === 'number') showAncla(ev.data.slideIndexChanged);
+  });
+})();
+</script>
+
+</body>
+</html>
